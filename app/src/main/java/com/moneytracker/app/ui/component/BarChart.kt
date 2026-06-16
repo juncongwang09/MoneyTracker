@@ -1,4 +1,4 @@
-package com.moneytracker.app.ui.component
+﻿package com.moneytracker.app.ui.component
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -6,7 +6,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -30,10 +29,8 @@ import androidx.compose.ui.unit.dp
 import com.moneytracker.app.data.dao.DailySum
 import com.moneytracker.app.util.DateUtils
 
-/**
- * 自绘柱状图组件
- * 显示每日收支趋势
- */
+// ===== 可爱小蜥蜴柱状图 =====
+// 圆角柱子、柔和配色、动画渐入
 @Composable
 fun BarChart(
     data: List<DailySum>,
@@ -54,7 +51,7 @@ fun BarChart(
 
     if (data.isEmpty()) {
         Box(modifier = modifier) {
-            Text("暂无数据", style = MaterialTheme.typography.bodyMedium)
+            Text("\u6682\u65e0\u6570\u636e", style = MaterialTheme.typography.bodyMedium)
         }
         return
     }
@@ -84,21 +81,21 @@ fun BarChart(
                 val x = index * (barWidth.toPx() + barSpacing.toPx())
                 val y = chartAreaHeight - barHeight
 
-                // 画圆角矩形柱子
+                // 圆角柱子
                 drawRoundRect(
                     color = barColor,
                     topLeft = Offset(x, y),
-                    size = Size(barWidth.toPx(), barHeight),
-                    cornerRadius = CornerRadius(4.dp.toPx(), 4.dp.toPx())
+                    size = Size(barWidth.toPx(), barHeight.coerceAtLeast(0f)),
+                    cornerRadius = CornerRadius(8.dp.toPx(), 8.dp.toPx())
                 )
 
-                // 画日期标签
+                // 日期标签
                 drawContext.canvas.nativeCanvas.apply {
                     val dateStr = DateUtils.formatDisplayDate(dailySum.dayMillis)
                     val paint = android.graphics.Paint().apply {
                         textAlign = android.graphics.Paint.Align.CENTER
                         textSize = 24f
-                        color = android.graphics.Color.GRAY
+                        color = android.graphics.Color.parseColor("#888888")
                     }
                     drawText(
                         dateStr,

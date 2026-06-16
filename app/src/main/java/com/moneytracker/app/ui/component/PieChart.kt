@@ -1,4 +1,4 @@
-package com.moneytracker.app.ui.component
+﻿package com.moneytracker.app.ui.component
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,23 +23,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.moneytracker.app.ui.viewmodel.CategorySumInfo
 import com.moneytracker.app.util.DateUtils
 
-/**
- * 自绘饼图组件
- * 显示各分类的金额占比，点击扇区显示具体金额
- */
+// ===== 可爱小蜥蜴饼图 =====
+// 柔和色盘、圆润图例、动画渐入
 @Composable
 fun PieChart(
     data: List<CategorySumInfo>,
     modifier: Modifier = Modifier,
-    strokeWidth: Float = 60f
+    strokeWidth: Float = 55f
 ) {
     var animationProgress by remember { mutableStateOf(0f) }
     val animatedProgress by animateFloatAsState(
@@ -54,7 +55,7 @@ fun PieChart(
 
     if (data.isEmpty()) {
         Box(modifier = modifier, contentAlignment = Alignment.Center) {
-            Text("暂无数据", style = MaterialTheme.typography.bodyMedium)
+            Text("\u6682\u65e0\u6570\u636e", style = MaterialTheme.typography.bodyMedium)
         }
         return
     }
@@ -66,9 +67,7 @@ fun PieChart(
                 .height(220.dp),
             contentAlignment = Alignment.Center
         ) {
-            Canvas(
-                modifier = Modifier.size(200.dp)
-            ) {
+            Canvas(modifier = Modifier.size(200.dp)) {
                 val canvasSize = size.minDimension
                 val radius = canvasSize / 2 - strokeWidth / 2
                 val center = Offset(size.width / 2, size.height / 2)
@@ -92,15 +91,15 @@ fun PieChart(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // 图例
+        // 图例 - 圆润卡片样式
         data.forEach { item ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 2.dp),
+                    .padding(horizontal = 12.dp, vertical = 3.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Canvas(modifier = Modifier.size(12.dp)) {
+                Canvas(modifier = Modifier.size(10.dp)) {
                     drawCircle(color = Color(item.category.color))
                 }
                 Spacer(modifier = Modifier.width(8.dp))
@@ -110,14 +109,16 @@ fun PieChart(
                     modifier = Modifier.weight(1f)
                 )
                 Text(
-                    text = "¥${DateUtils.formatAmount(item.total)}",
-                    style = MaterialTheme.typography.bodyMedium
+                    text = "\u00a5${DateUtils.formatAmount(item.total)}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = "${(item.percentage * 100).toInt()}%",
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.SemiBold
                 )
             }
         }

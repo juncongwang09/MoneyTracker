@@ -1,4 +1,4 @@
-package com.moneytracker.app
+﻿package com.moneytracker.app
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -21,6 +21,7 @@ class MainActivity : ComponentActivity() {
         )[MainViewModel::class.java]
 
         setContent {
+            // 使用可爱小蜥蜴主题（动态取色已在 Theme.kt 中关闭）
             MoneyTrackerTheme {
                 AppNavigation(viewModel = viewModel)
             }

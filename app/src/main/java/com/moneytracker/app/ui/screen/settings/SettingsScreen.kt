@@ -81,7 +81,7 @@ import java.time.YearMonth
 
 /**
  * 设置页面
- * 分类管理、预算设置、数据导出/备份、关于
+ * 分类管理、预算设置、数据导出、备份、关于
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -193,7 +193,7 @@ fun SettingsScreen(viewModel: MainViewModel) {
                         Spacer(modifier = Modifier.width(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text("备份数据", style = MaterialTheme.typography.bodyLarge)
-                            Text("导出整个数据库文件", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("\u5BFC\u51FA\u6574\u4E2A\u6570\u636E\u5E93\u6587\u4EF6", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Icon(Icons.Default.ChevronRight, contentDescription = null)
                     }
@@ -213,7 +213,7 @@ fun SettingsScreen(viewModel: MainViewModel) {
                         Spacer(modifier = Modifier.width(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text("恢复数据", style = MaterialTheme.typography.bodyLarge)
-                            Text("从备份文件恢复数据库（会覆盖当前数据）", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("\u4ECE\u5907\u4EFD\u6587\u4EF6\u6062\u590D\u6570\u636E\u5E93\uFF08\u4F1A\u8986\u76D6\u5F53\u524D\u6570\u636E\uFF09", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Icon(Icons.Default.ChevronRight, contentDescription = null)
                     }
@@ -258,22 +258,17 @@ fun SettingsScreen(viewModel: MainViewModel) {
     if (showAbout) {
         AlertDialog(
             onDismissRequest = { showAbout = false },
-            title = { Text("关于 记账本") },
+            title = { Text("\u5173\u4E8E") },
             text = {
-                Column {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                     Text("版本 1.0.0")
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text("一款极简、离线、隐私安全的记账应用。")
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text("• 100% 离线运行，无网络请求")
-                    Text("• 不收集任何用户数据")
-                    Text("• 数据完全存储在本地")
-                    Text("• 仅请求通知权限（可选）")
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Text("\u591a\u6512\u94b1\u591a\u770b\u62a5\u5c11\u5403\u96f6\u98df\u591a\u7761\u89c9")
                 }
             },
             confirmButton = {
                 TextButton(onClick = { showAbout = false }) {
-                    Text("确定")
+                    Text("\u786E\u5B9A")
                 }
             }
         )
@@ -416,7 +411,7 @@ private fun CategoryManagerDialog(
         AlertDialog(
             onDismissRequest = { deleteTarget = null },
             title = { Text("确认删除") },
-            text = { Text("确定要删除分类「${cat.name}」吗？该分类下的交易记录也会被删除。") },
+            text = { Text("\u786E\u5B9A\u8981\u5220\u9664\u5206\u7C7B\u300C${cat.name}\u300D\u5417\uFF1F\u8BE5\u5206\u7C7B\u4E0B\u7684\u4EA4\u6613\u8BB0\u5F55\u4E5F\u4F1A\u88AB\u5220\u9664\u3002") },
             confirmButton = {
                 TextButton(onClick = {
                     onDelete(cat)
@@ -519,7 +514,7 @@ private fun AddEditCategoryDialog(
                             contentAlignment = Alignment.Center
                         ) {
                             if (selectedColor == color) {
-                                Text("✓", color = Color.White)
+                                Text("\u2713", color = Color.White)
                             }
                         }
                     }
@@ -608,7 +603,7 @@ private fun BudgetManagerDialog(
                     item {
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(
-                            "设置新预算",
+                            "\u8BBE\u7F6E\u65B0\u9884\u7B97",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold
                         )
@@ -657,7 +652,7 @@ private fun BudgetManagerDialog(
         val cat = categories.find { it.id == catId }
         AlertDialog(
             onDismissRequest = { editingCategoryId = null },
-            title = { Text("设置「${cat?.name ?: ""}」月度预算") },
+            title = { Text("\u8BBE\u7F6E\u300C${cat?.name ?: ""}\u300D\u6708\u5EA6\u9884\u7B97") },
             text = {
                 OutlinedTextField(
                     value = budgetAmount,

@@ -1,4 +1,4 @@
-package com.moneytracker.app.ui.component
+﻿package com.moneytracker.app.ui.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -30,12 +29,16 @@ import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.TrendingUp
 import androidx.compose.material.icons.filled.Work
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
@@ -64,10 +67,8 @@ fun getIconByName(iconName: String): ImageVector {
     }
 }
 
-/**
- * 分类选择网格
- * 展示所有分类图标和名称，点击选中
- */
+// ===== 可爱小蜥蜴分类选择器 =====
+// 白色卡片 + 柔和阴影、彩色图标、选中高亮边框
 @Composable
 fun CategoryPicker(
     categories: List<Category>,
@@ -101,30 +102,37 @@ private fun CategoryItem(
 ) {
     Column(
         modifier = Modifier
-            .clip(RoundedCornerShape(12.dp))
+            .shadow(
+                elevation = if (isSelected) 4.dp else 1.dp,
+                shape = RoundedCornerShape(16.dp),
+                ambientColor = Color.Black.copy(alpha = 0.06f),
+                spotColor = Color.Black.copy(alpha = 0.06f)
+            )
+            .clip(RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.surface)
             .clickable(onClick = onClick)
-            .padding(4.dp),
+            .padding(6.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(
             modifier = Modifier
-                .size(48.dp)
+                .size(44.dp)
                 .clip(CircleShape)
                 .background(
                     if (isSelected) Color(category.color).copy(alpha = 0.2f)
-                    else Color.Transparent
+                    else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
                 )
                 .then(
-                    if (isSelected) Modifier.border(2.dp, Color(category.color), CircleShape)
+                    if (isSelected) Modifier.border(2.5.dp, Color(category.color), CircleShape)
                     else Modifier
                 ),
             contentAlignment = Alignment.Center
         ) {
-            androidx.compose.material3.Icon(
+            Icon(
                 imageVector = getIconByName(category.iconName),
                 contentDescription = category.name,
                 tint = Color(category.color),
-                modifier = Modifier.size(28.dp)
+                modifier = Modifier.size(24.dp)
             )
         }
         Text(
@@ -134,7 +142,7 @@ private fun CategoryItem(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
             color = if (isSelected) Color(category.color) else MaterialTheme.colorScheme.onSurface
         )
     }

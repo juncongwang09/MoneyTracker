@@ -100,6 +100,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val todayExpense: StateFlow<Double> = repository.getSumByTypeAndDateRange("EXPENSE", todayStart, todayEnd).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0.0)
     val todayIncome: StateFlow<Double> = repository.getSumByTypeAndDateRange("INCOME", todayStart, todayEnd).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0.0)
     val todayTransactions: StateFlow<List<TransactionRecord>> = repository.getTransactionsByDateRange(todayStart, todayEnd).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+    private val recentStart = DateUtils.dayStartMillis(LocalDate.now().minusDays(29))
+    val recentTransactions: StateFlow<List<TransactionRecord>> = repository.getTransactionsByDateRange(recentStart, todayEnd).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     // ==================== 分析页 ====================
     private val _analysisStartDate = MutableStateFlow(YearMonth.now().atDay(1))
