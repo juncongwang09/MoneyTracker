@@ -1,85 +1,97 @@
-我的第一个vibecoding项目这是一个简单的记账软件
-MoneyTracker/
-├── build.gradle.kts                    # 根构建脚本
-├── settings.gradle.kts                 # 项目设置
-├── gradle.properties                   # Gradle 属性
-├── local.properties                    # 本地配置
-├── .gitignore
-├── gradle/
-│   ├── libs.versions.toml              # 依赖版本管理
-│   └── wrapper/
-│       └── gradle-wrapper.properties
-│
-└── app/
-    ├── build.gradle.kts                # 模块构建脚本
-    ├── proguard-rules.pro              # 混淆规则
-    └── src/main/
-        ├── AndroidManifest.xml
-        │
-        ├── java/com/moneytracker/app/
-        │   ├── MainActivity.kt         # 入口 Activity
-        │   ├── MoneyApplication.kt     # Application 类
-        │   │
-        │   ├── data/                   # 数据层
-        │   │   ├── dao/
-        │   │   │   ├── BudgetDao.kt        # 预算 DAO
-        │   │   │   ├── CategoryDao.kt      # 分类 DAO
-        │   │   │   └── TransactionDao.kt   # 交易 DAO
-        │   │   ├── db/
-        │   │   │   └── AppDatabase.kt      # Room 数据库
-        │   │   ├── entity/
-        │   │   │   ├── Budget.kt           # 预算实体
-        │   │   │   ├── Category.kt         # 分类实体
-        │   │   │   └── TransactionRecord.kt # 交易记录实体
-        │   │   └── repository/
-        │   │       └── MoneyRepository.kt  # 数据仓库
-        │   │
-        │   ├── ui/                     # UI 层
-        │   │   ├── component/          # 通用组件
-        │   │   │   ├── BarChart.kt         # 柱状图
-        │   │   │   ├── CategoryPicker.kt   # 分类选择器
-        │   │   │   ├── CuteLizard.kt       # 小蜥蜴组件
-        │   │   │   ├── DateRangeSelector.kt # 日期范围选择
-        │   │   │   ├── DateTimePickerDialog.kt # 日期时间弹窗
-        │   │   │   ├── NumberPad.kt        # 数字键盘
-        │   │   │   └── PieChart.kt         # 饼图
-        │   │   ├── navigation/         # 导航
-        │   │   │   ├── AppNavigation.kt    # 导航图
-        │   │   │   └── Screen.kt           # 路由定义
-        │   │   ├── screen/             # 页面
-        │   │   │   ├── add/
-        │   │   │   │   └── AddTransactionScreen.kt  # 记账页
-        │   │   │   ├── analysis/
-        │   │   │   │   └── AnalysisScreen.kt        # 分析页
-        │   │   │   ├── list/
-        │   │   │   │   └── TransactionListScreen.kt # 明细页
-        │   │   │   └── settings/
-        │   │   │       └── SettingsScreen.kt        # 设置页
-        │   │   ├── theme/              # 主题
-        │   │   │   ├── Color.kt            # 颜色定义
-        │   │   │   ├── Theme.kt            # 主题配置
-        │   │   │   └── Type.kt             # 字体排版
-        │   │   └── viewmodel/
-        │   │       └── MainViewModel.kt    # 主 ViewModel
-        │   │
-        │   └── util/                   # 工具类
-        │       ├── CsvExporter.kt          # CSV 导出
-        │       ├── DateUtils.kt            # 日期工具
-        │       └── NotificationHelper.kt   # 通知助手
-        │
-        └── res/                        # 资源文件
-            ├── drawable/               # 图标资源
-            │   ├── chameleon_48/72/96/144/192.png
-            │   └── cute_chameleon.png
-            ├── mipmap-hdpi/            # 启动图标（各分辨率）
-            ├── mipmap-mdpi/
-            ├── mipmap-xhdpi/
-            ├── mipmap-xxhdpi/
-            ├── mipmap-xxxhdpi/
-            ├── values/
-            │   ├── ic_launcher_background.xml
-            │   ├── strings.xml
-            │   └── themes.xml
-            └── xml/
-                ├── backup_rules.xml
-                └── data_extraction_rules.xml
+﻿# 🦎 小蜥蜴记账 - MoneyTracker
+
+一款可爱风格的离线记账 Android 应用，采用小蜥蜴主题设计，纯本地存储，无需联网。
+
+## ✨ 功能特性
+
+### 📝 记账
+- 支出/收入快速记录
+- 自定义数字键盘，支持表达式计算（加减乘除）
+- 按分类归类交易，支持自定义分类和图标
+- 日期时间选择，支持补记历史账单
+- 多账户管理（现金、银行卡、微信、支付宝等）
+- 备注信息
+
+### 📋 明细
+- 按日分组显示交易记录
+- 本月收支总览卡片
+- 预算概览：总预算、总花费、各项预算进度
+- 交易记录编辑和删除
+- 快速跳转记账页
+
+### 📊 分析
+- 按周/月/年/自定义时间范围统计
+- 支出分类饼图
+- 收入分类饼图
+- 每日支出柱状图
+- 分类排行榜
+
+### 💰 预算管理
+- 按分类设置月度预算
+- 预算进度实时追踪
+- 超支预警提醒
+- 预算概览总览
+
+### ⚙️ 设置
+- 分类管理（添加/编辑/删除）
+- 预算设置
+- 数据导出为 CSV
+- 数据库备份与恢复
+- 账户管理
+
+## 🛠️ 技术栈
+
+| 技术 | 说明 |
+|------|------|
+| **Kotlin** | 开发语言 |
+| **Jetpack Compose** | 声明式 UI 框架 |
+| **Material 3** | 设计规范 |
+| **Room** | 本地数据库 |
+| **ViewModel + StateFlow** | 状态管理 |
+| **Navigation Compose** | 页面导航 |
+| **Coroutines** | 异步处理 |
+| **KSP** | 注解处理 |
+
+## 📦 项目架构
+
+```
+app/
+├── data/           # 数据层
+│   ├── dao/        # Room DAO 接口
+│   ├── db/         # 数据库配置
+│   ├── entity/     # 实体类（Budget, Category, TransactionRecord）
+│   └── repository/ # 数据仓库
+├── ui/             # UI 层
+│   ├── component/  # 通用组件（NumberPad, PieChart, BarChart, CuteLizard...）
+│   ├── navigation/ # 导航路由
+│   ├── screen/     # 页面（记账/明细/分析/设置）
+│   ├── theme/      # 主题（颜色/字体/形状）
+│   └── viewmodel/  # 状态管理
+└── util/           # 工具类（日期/导出/通知）
+```
+
+## 🎨 设计风格
+
+- **主题**：小蜥蜴奥斯卡风格，温暖可爱
+- **配色**：草绿主色 + 淡黄辅色 + 米白背景
+- **圆角**：大圆角卡片（24dp），柔和阴影
+- **图标**：变色龙主题启动图标
+
+## 📱 系统要求
+
+- Android 8.0 (API 26) 及以上
+- 纯离线运行，无需网络权限
+
+## 🚀 构建
+
+```bash
+# 调试版
+./gradlew assembleDebug
+
+# 安装到设备
+./gradlew installDebug
+```
+
+## 📄 License
+
+MIT License
